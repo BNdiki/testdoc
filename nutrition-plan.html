@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Her Glow Plan — A 12-Week Wellness Workbook</title>
+<style>
+  :root{
+    --cream:#FBF6EC;
+    --cream2:#F5ECDC;
+    --sage:#8FA98A;
+    --sage-d:#5E7A59;
+    --sage-l:#DCE6D6;
+    --coral:#E8846B;
+    --coral-l:#F6C9BB;
+    --yellow:#F4C95D;
+    --yellow-l:#FBE7B0;
+    --ink:#3B3A32;
+    --ink-soft:#6E6A5C;
+    --white:#ffffff;
+    --shadow:0 10px 30px rgba(94,122,89,.14);
+    --shadow-sm:0 6px 16px rgba(94,122,89,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);}
+  @page{size:A4;margin:0;}
+  .page{
+    width:210mm;height:297mm;position:relative;overflow:hidden;
+    background:var(--cream);page-break-after:always;padding:14mm 14mm 12mm;
+  }
+  .page:last-child{page-break-after:auto;}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;}
+  .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--sage-d);}
+  .coral-eyebrow{color:var(--coral);}
+  p{line-height:1.5;}
+  .muted{color:var(--ink-soft);}
+  /* decorative blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;z-index:0;}
+  /* ---------- COVER ---------- */
+  .cover{background:
+     radial-gradient(120% 80% at 85% 0%, var(--yellow-l) 0%, rgba(251,231,176,0) 55%),
+     radial-gradient(90% 70% at 5% 100%, var(--sage-l) 0%, rgba(220,230,214,0) 60%),
+     var(--cream);
+     display:flex;flex-direction:column;}
+  .cover-top{display:flex;justify-content:space-between;align-items:flex-start;z-index:2;}
+  .brandmark{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:1px;color:var(--sage-d);}
+  .brandmark .dot{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--yellow));box-shadow:var(--shadow-sm);}
+  .cover-hero{margin-top:6mm;z-index:2;}
+  .cover-hero h1{font-size:52px;line-height:1.02;letter-spacing:-1px;}
+  .cover-hero h1 .accent{color:var(--coral);font-style:italic;}
+  .cover-sub{font-size:15px;max-width:120mm;margin-top:10px;color:var(--ink-soft);}
+  .plate{position:relative;height:70mm;margin:4mm 0 2mm;z-index:2;display:flex;align-items:center;justify-content:center;}
+  .plate .ring{position:absolute;border-radius:50%;}
+  .food-emoji{font-size:120px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.15));}
+  .float{position:absolute;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);font-size:34px;}
+  .journey{display:flex;align-items:stretch;gap:10px;z-index:2;margin-top:2mm;}
+  .stat-card{flex:1;background:var(--white);border-radius:20px;padding:16px 14px;box-shadow:var(--shadow-sm);text-align:center;}
+  .stat-card .big{font-family:Georgia,serif;font-size:34px;line-height:1;color:var(--sage-d);}
+  .stat-card .lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);margin-top:6px;}
+  .stat-card.coral .big{color:var(--coral);}
+  .arrowcard{flex:0 0 46px;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--coral);}
+  .cover-quote{margin-top:auto;z-index:2;background:linear-gradient(135deg,var(--sage-d),var(--sage));color:#fff;border-radius:22px;padding:20px 24px;box-shadow:var(--shadow);}
+  .cover-quote .q{font-family:Georgia,serif;font-style:italic;font-size:19px;line-height:1.4;}
+  .cover-quote .by{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-top:8px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;z-index:2;}
+  .chip{background:var(--white);border:1px solid var(--sage-l);border-radius:999px;padding:6px 13px;font-size:11px;font-weight:600;color:var(--sage-d);box-shadow:var(--shadow-sm);}
+  .chip b{color:var(--coral);}
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;}
+  .sec-head h2{font-size:26px;letter-spacing:-.5px;}
+  .sec-head .num{font-family:Georgia,serif;font-size:15px;color:#fff;background:var(--coral);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 30px;box-shadow:var(--shadow-sm);}
+  .pg-foot{position:absolute;bottom:6mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft);}
+  /* ---------- GRIDS & CARDS ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .card{background:var(--white);border-radius:18px;padding:16px;box-shadow:var(--shadow-sm);}
+  .metric{background:var(--white);border-radius:18px;padding:14px;box-shadow:var(--shadow-sm);text-align:center;position:relative;overflow:hidden;}
+  .metric .ico{font-size:26px;}
+  .metric .val{font-family:Georgia,serif;font-size:30px;color:var(--sage-d);line-height:1;margin-top:4px;}
+  .metric .unit{font-size:11px;color:var(--ink-soft);margin-top:3px;}
+  .metric.c1{background:linear-gradient(160deg,#fff, var(--yellow-l));}
+  .metric.c2{background:linear-gradient(160deg,#fff, var(--coral-l));}
+  .metric.c3{background:linear-gradient(160deg,#fff, var(--sage-l));}
+  .metric.c4{background:linear-gradient(160deg,#fff, #E6EEF8);}
+  .metric.c2 .val{color:var(--coral);}
+  .listy{list-style:none;}
+  .listy li{position:relative;padding-left:22px;margin-bottom:7px;font-size:12px;line-height:1.4;}
+  .listy li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--sage);}
+  .listy.coral li::before{background:var(--coral);}
+  .listy.warn li::before{background:var(--yellow);}
+  .tl{display:flex;align-items:center;gap:0;margin-top:6px;}
+  .tl .slot{flex:1;text-align:center;position:relative;}
+  .tl .bar{height:12px;border-radius:8px;margin:0 2px;}
+  .tl .fast{background:repeating-linear-gradient(45deg,var(--sage-l),var(--sage-l) 6px,#E8EEE3 6px,#E8EEE3 12px);}
+  .tl .eat{background:linear-gradient(90deg,var(--yellow),var(--coral));}
+  .tl small{font-size:9px;color:var(--ink-soft);display:block;margin-top:4px;}
+  .mini{font-size:11px;line-height:1.45;}
+  /* ---------- MEAL DAY CARDS ---------- */
+  .day-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+  .day{background:var(--white);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;}
+  .day-head{padding:9px 13px;display:flex;justify-content:space-between;align-items:center;color:#fff;}
+  .day-head .dname{font-family:Georgia,serif;font-size:15px;}
+  .day-head .kcal{font-size:11px;font-weight:700;background:rgba(255,255,255,.22);padding:3px 9px;border-radius:999px;}
+  .d1{background:linear-gradient(120deg,var(--coral),#EFA07F);}
+  .d2{background:linear-gradient(120deg,var(--sage-d),var(--sage));}
+  .d3{background:linear-gradient(120deg,#E0A93F,var(--yellow));}
+  .d4{background:linear-gradient(120deg,#C56B85,var(--coral));}
+  .d5{background:linear-gradient(120deg,#6E8F6A,#9DB88E);}
+  .d6{background:linear-gradient(120deg,#E88B5A,var(--yellow));}
+  .d7{background:linear-gradient(120deg,#7C9AAE,#A9C3B3);}
+  .meal{display:flex;gap:9px;padding:7px 12px;border-bottom:1px solid #F2ECDD;align-items:flex-start;}
+  .meal:last-child{border-bottom:none;}
+  .meal .mi{font-size:19px;flex:0 0 22px;text-align:center;line-height:1.3;}
+  .meal .mtxt{flex:1;}
+  .meal .mtitle{font-size:11px;font-weight:700;color:var(--ink);}
+  .meal .mdesc{font-size:10px;color:var(--ink-soft);line-height:1.3;}
+  .meal .mk{font-size:10px;font-weight:700;color:var(--sage-d);flex:0 0 auto;align-self:center;}
+  .day-note{grid-column:1 / -1;background:linear-gradient(120deg,var(--sage-l),var(--yellow-l));border-radius:18px;padding:12px 16px;font-size:11.5px;display:flex;align-items:center;gap:12px;}
+  .day-note .qi{font-size:26px;}
+  /* progress tracker */
+  .tracker{width:100%;border-collapse:separate;border-spacing:0 6px;}
+  .tracker th{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);text-align:center;padding:0 4px;}
+  .tracker td{background:var(--white);text-align:center;font-size:11px;padding:8px 4px;box-shadow:var(--shadow-sm);}
+  .tracker td:first-child{border-radius:10px 0 0 10px;font-weight:700;color:var(--sage-d);}
+  .tracker td:last-child{border-radius:0 10px 10px 0;}
+  .tracker .blankcell{color:#C9C4B4;}
+  .milestone{display:flex;gap:10px;margin-top:4px;}
+  .ms{flex:1;background:var(--white);border-radius:16px;padding:12px;text-align:center;box-shadow:var(--shadow-sm);position:relative;}
+  .ms .w{font-family:Georgia,serif;font-size:22px;color:var(--sage-d);}
+  .ms .t{font-size:9.5px;color:var(--ink-soft);margin-top:3px;line-height:1.3;}
+  .ms.goal{background:linear-gradient(160deg,var(--coral),#EFA07F);}
+  .ms.goal .w,.ms.goal .t{color:#fff;}
+  .swap{background:var(--white);border-radius:16px;padding:13px;box-shadow:var(--shadow-sm);}
+  .swap h3{font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:7px;}
+  .swap .row{font-size:10.5px;line-height:1.35;margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed #EbE3D2;}
+  .swap .row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .swap .row b{color:var(--coral);}
+  .swap .row .arrow{color:var(--sage);font-weight:700;}
+  .grocery{columns:2;column-gap:16px;}
+  .gcat{break-inside:avoid;margin-bottom:9px;}
+  .gcat h4{font-size:11px;color:var(--coral);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+  .gcat p{font-size:10.5px;color:var(--ink-soft);line-height:1.4;}
+  .banner{background:linear-gradient(120deg,var(--sage-d),var(--sage));color:#fff;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow);}
+  .banner .serif{font-size:18px;font-style:italic;line-height:1.4;}
+  .two-col{columns:2;column-gap:16px;}
+  .note-strip{background:var(--cream2);border-left:4px solid var(--yellow);border-radius:8px;padding:8px 12px;font-size:9.5px;color:var(--ink-soft);line-height:1.4;}
+  .flex{display:flex;gap:12px;}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 — COVER ================= -->
+<section class="page cover">
+  <div class="blob" style="width:220px;height:220px;background:var(--coral-l);top:-40px;right:120px;"></div>
+  <div class="cover-top">
+    <div class="brandmark"><span class="dot"></span> THE GLOW PLAN</div>
+    <div style="text-align:right;font-size:10px;letter-spacing:2px;color:var(--ink-soft);text-transform:uppercase;">Personalized Wellness Workbook<br><span style="color:var(--coral);font-weight:700;">Summer 2026 Edition</span></div>
+  </div>
+
+  <div class="cover-hero">
+    <div class="eyebrow">A 12-week nourish &amp; move journey · made just for you</div>
+    <h1>Strong, Nourished<br>&amp; <span class="accent">Glowing.</span></h1>
+    <p class="cover-sub">A realistic, food-loving plan built around the meals you actually enjoy — chicken, meatballs, ugali, rice &amp; greens. No starving, no detoxes, no guilt. Just steady, sustainable progress you can keep for life.</p>
+  </div>
+
+  <div class="plate">
+    <div class="ring" style="width:220px;height:220px;background:radial-gradient(circle,var(--yellow-l),var(--sage-l));box-shadow:var(--shadow);"></div>
+    <div class="ring" style="width:170px;height:170px;background:#fff;box-shadow:inset 0 4px 14px rgba(0,0,0,.06);"></div>
+    <div class="food-emoji">🥗</div>
+    <div class="float" style="width:64px;height:64px;top:6px;left:150px;">🍗</div>
+    <div class="float" style="width:56px;height:56px;bottom:0;left:200px;font-size:28px;">🍚</div>
+    <div class="float" style="width:58px;height:58px;top:10px;right:150px;font-size:30px;">🥑</div>
+    <div class="float" style="width:52px;height:52px;bottom:6px;right:190px;font-size:26px;">🫐</div>
+  </div>
+
+  <div class="journey">
+    <div class="stat-card"><div class="big">83<span style="font-size:16px;">kg</span></div><div class="lbl">Starting</div></div>
+    <div class="arrowcard">➜</div>
+    <div class="stat-card coral"><div class="big">77<span style="font-size:16px;">kg</span></div><div class="lbl">Goal</div></div>
+    <div class="arrowcard">=</div>
+    <div class="stat-card"><div class="big">6<span style="font-size:16px;">kg</span></div><div class="lbl">To release</div></div>
+    <div class="arrowcard">·</div>
+    <div class="stat-card"><div class="big">~11<span style="font-size:14px;">wks</span></div><div class="lbl">Steady pace</div></div>
+  </div>
+
+  <div class="chips">
+    <span class="chip">🎂 Age <b>29</b></span>
+    <span class="chip">📏 <b>5'4"</b> (163 cm)</span>
+    <span class="chip">👟 <b>6–10k</b> steps/day</span>
+    <span class="chip">⏳ <b>16:8</b> fasting</span>
+    <span class="chip">🦵 Knee-friendly</span>
+    <span class="chip">🎯 Fat loss + <b>keep muscle</b></span>
+  </div>
+
+  <div class="cover-quote">
+    <div class="q">“You don't have to eat less. You have to eat right — and be a little more patient with yourself than you think you need to be.”</div>
+    <div class="by">Your coach · Let's begin 🌿</div>
+  </div>
+  <div class="pg-foot"><span>The Glow Plan</span><span>Nourish · Move · Repeat</span><span>Page 1</span></div>
+</section>
+
+<!-- ================= PAGE 2 — NUMBERS & STRATEGY ================= -->
+<section class="page">
+  <div class="sec-head"><span class="num">1</span><h2>Your Numbers &amp; Daily Targets</h2></div>
+  <p class="mini muted" style="margin-bottom:12px;max-width:150mm;">Based on your height, weight, age and activity, your body burns roughly <b>2,150 calories a day</b>. We create a gentle, sustainable deficit — never a starvation one — to release fat while protecting your energy and muscle.</p>
+
+  <div class="grid4" style="margin-bottom:14px;">
+    <div class="metric c1"><div class="ico">🔥</div><div class="val">1,600</div><div class="unit">calories / day<br><span style="color:var(--sage-d);font-weight:700;">~550 kcal deficit</span></div></div>
+    <div class="metric c2"><div class="ico">🍗</div><div class="val">120–130</div><div class="unit">g protein / day<br>(keeps you full + firm)</div></div>
+    <div class="metric c3"><div class="ico">🌾</div><div class="val">28–35</div><div class="unit">g fiber / day<br>(satiety + digestion)</div></div>
+    <div class="metric c4"><div class="ico">💧</div><div class="val">2.5–3</div><div class="unit">litres water / day<br>(more on walk days)</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="eyebrow coral-eyebrow" style="margin-bottom:8px;">⏳ Your Intermittent Fasting Window · 16:8</div>
+      <div class="tl">
+        <div class="slot"><div class="bar fast"></div><small>Fast<br>8pm–12pm</small></div>
+        <div class="slot" style="flex:1.4"><div class="bar eat"></div><small>Eat<br>12pm–8pm</small></div>
+      </div>
+      <ul class="listy" style="margin-top:12px;">
+        <li><b>Fasting hours:</b> water, black coffee, plain/herbal tea — no calories, no sweeteners.</li>
+        <li><b>Break your fast on protein + fiber</b> (eggs, Greek yogurt), never sugar — it prevents the crash-and-crave.</li>
+        <li>Keep the window consistent. If a day is tough, shift it later — don't binge when it opens.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="eyebrow coral-eyebrow" style="margin-bottom:8px;">🏋️‍♀️ Move Smart — Knee &amp; Arthritis Friendly</div>
+      <ul class="listy">
+        <li><b>Keep your walks</b> — aim 8–10k steps on flat ground in supportive shoes. This is your engine.</li>
+        <li><b>Add strength 2–3×/week</b> (20–30 min), low-impact: glute bridges, sit-to-stands, wall sits, banded rows, clamshells. Muscle = a faster metabolism.</li>
+        <li><b>Joint-kind cardio:</b> swimming or a stationary bike if a walk day hurts.</li>
+        <li><b>Skip high-impact</b> (running, jumping). Warm up &amp; do gentle knee mobility first.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:16px;"><span class="num">2</span><h2>Traps That Quietly Stall Progress</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <ul class="listy warn">
+        <li><b>Liquid calories.</b> Alcohol, juice, sweetened coffee, sodas add up fast — and alcohol also lowers fat-burning and willpower, so snacking creeps in.</li>
+        <li><b>“Healthy but heavy” extras.</b> Oil, nut butter, nuts, avocado are great — but easy to over-pour. Measure fats.</li>
+        <li><b>Rewarding the walk.</b> A 30-min walk burns ~150 kcal; one pastry undoes it. Move for health, eat for the goal.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="listy warn">
+        <li><b>Too little protein.</b> Under-eating protein = muscle loss, more hunger, and a softer look at goal weight.</li>
+        <li><b>Weekend blowouts.</b> Two loose days can erase five disciplined ones. Keep weekends 80% on-plan.</li>
+        <li><b>Daily scale panic.</b> Water shifts hide fat loss. Judge the <b>weekly average</b>, not the morning number.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note-strip" style="margin-top:14px;">
+    <b>A gentle honest note:</b> occasional drinks and shisha aren't “diet-ruining,” but both dehydrate you, disturb sleep, and drive next-day cravings — the exact things that stall fat loss and slow joint recovery. Loosely capping them will make this plan work faster and feel easier. With mild arthritis &amp; knee issues, please clear new exercise with your doctor — this workbook is caring guidance, not medical treatment.
+  </div>
+  <div class="pg-foot"><span>The Glow Plan</span><span>Small habits · Big change</span><span>Page 2</span></div>
+</section>
+
+<!-- ================= PAGE 3 — 7-DAY MEAL PLAN ================= -->
+<section class="page">
+  <div class="sec-head"><span class="num">3</span><h2>Your 7-Day Nourish Plan</h2></div>
+  <p class="mini muted" style="margin-bottom:11px;">Each day lands near <b>1,600 kcal &amp; 120g+ protein</b>, built around your favourites. First meal opens your 12pm window. Swap any day for another — they're interchangeable.</p>
+
+  <div class="day-grid">
+    <!-- DAY 1 -->
+    <div class="day">
+      <div class="day-head d1"><span class="dname">Monday</span><span class="kcal">~1,590 kcal · 120g P</span></div>
+      <div class="meal"><div class="mi">🥣</div><div class="mtxt"><div class="mtitle">12:00 · Greek Yogurt Power Bowl</div><div class="mdesc">200g Greek yogurt, ½ cup berries, 20g almonds, chia</div></div><div class="mk">350</div></div>
+      <div class="meal"><div class="mi">🍗</div><div class="mtxt"><div class="mtitle">14:00 · Grilled Chicken &amp; Rice</div><div class="mdesc">150g chicken breast, 1 cup brown rice, sautéed spinach</div></div><div class="mk">520</div></div>
+      <div class="meal"><div class="mi">🍎</div><div class="mtxt"><div class="mtitle">16:30 · Snack</div><div class="mdesc">1 apple + 1 boiled egg</div></div><div class="mk">180</div></div>
+      <div class="meal"><div class="mi">🍝</div><div class="mtxt"><div class="mtitle">19:30 · Meatballs &amp; Ugali</div><div class="mdesc">150g beef meatballs in tomato, 100g ugali, sukuma wiki</div></div><div class="mk">540</div></div>
+    </div>
+    <!-- DAY 2 -->
+    <div class="day">
+      <div class="day-head d2"><span class="dname">Tuesday</span><span class="kcal">~1,610 kcal · 125g P</span></div>
+      <div class="meal"><div class="mi">🍳</div><div class="mtxt"><div class="mtitle">12:00 · Veggie Omelette</div><div class="mdesc">3 eggs, 1 slice whole-grain toast, ¼ avocado</div></div><div class="mk">380</div></div>
+      <div class="meal"><div class="mi">🍚</div><div class="mtxt"><div class="mtitle">14:00 · Chicken &amp; Spinach Bowl</div><div class="mdesc">150g chicken, ¾ cup rice, spinach, tomato</div></div><div class="mk">500</div></div>
+      <div class="meal"><div class="mi">🍍</div><div class="mtxt"><div class="mtitle">16:30 · Snack</div><div class="mdesc">150g cottage cheese + pineapple</div></div><div class="mk">180</div></div>
+      <div class="meal"><div class="mi">🧆</div><div class="mtxt"><div class="mtitle">19:30 · Meatballs &amp; Roast Veg</div><div class="mdesc">150g meatballs, roasted vegetables, 100g ugali</div></div><div class="mk">550</div></div>
+    </div>
+    <!-- DAY 3 -->
+    <div class="day">
+      <div class="day-head d3"><span class="dname">Wednesday</span><span class="kcal">~1,580 kcal · 122g P</span></div>
+      <div class="meal"><div class="mi">🥛</div><div class="mtxt"><div class="mtitle">12:00 · Protein Overnight Oats</div><div class="mdesc">½ cup oats, 1 scoop protein, banana, chia</div></div><div class="mk">400</div></div>
+      <div class="meal"><div class="mi">🥗</div><div class="mtxt"><div class="mtitle">14:00 · Grilled Chicken Salad</div><div class="mdesc">150g chicken, big greens, ½ cup chickpeas, olive oil</div></div><div class="mk">480</div></div>
+      <div class="meal"><div class="mi">🫐</div><div class="mtxt"><div class="mtitle">16:30 · Snack</div><div class="mdesc">150g Greek yogurt + berries</div></div><div class="mk">150</div></div>
+      <div class="meal"><div class="mi">🍲</div><div class="mtxt"><div class="mtitle">19:30 · Beef &amp; Spinach Stew</div><div class="mdesc">Lean beef &amp; spinach stew, 120g ugali</div></div><div class="mk">550</div></div>
+    </div>
+    <!-- DAY 4 -->
+    <div class="day">
+      <div class="day-head d4"><span class="dname">Thursday</span><span class="kcal">~1,600 kcal · 128g P</span></div>
+      <div class="meal"><div class="mi">🍳</div><div class="mtxt"><div class="mtitle">12:00 · Scramble &amp; Greens</div><div class="mdesc">3 scrambled eggs, sautéed spinach, tomato</div></div><div class="mk">320</div></div>
+      <div class="meal"><div class="mi">🧆</div><div class="mtxt"><div class="mtitle">14:00 · Chicken Meatballs &amp; Rice</div><div class="mdesc">150g chicken meatballs, ¾ cup brown rice, greens</div></div><div class="mk">540</div></div>
+      <div class="meal"><div class="mi">🥤</div><div class="mtxt"><div class="mtitle">16:30 · Snack</div><div class="mdesc">Protein shake + 1 apple</div></div><div class="mk">200</div></div>
+      <div class="meal"><div class="mi">🐟</div><div class="mtxt"><div class="mtitle">19:30 · Grilled Fish &amp; Ugali</div><div class="mdesc">180g tilapia, 100g ugali, sukuma wiki</div></div><div class="mk">540</div></div>
+    </div>
+    <!-- DAY 5 -->
+    <div class="day">
+      <div class="day-head d5"><span class="dname">Friday</span><span class="kcal">~1,590 kcal · 120g P</span></div>
+      <div class="meal"><div class="mi">🥣</div><div class="mtxt"><div class="mtitle">12:00 · Yogurt &amp; Granola Bowl</div><div class="mdesc">200g Greek yogurt, 30g granola, berries</div></div><div class="mk">360</div></div>
+      <div class="meal"><div class="mi">🥘</div><div class="mtxt"><div class="mtitle">14:00 · Chicken Stir-Fry</div><div class="mdesc">150g chicken, mixed veg, ¾ cup rice</div></div><div class="mk">520</div></div>
+      <div class="meal"><div class="mi">🥕</div><div class="mtxt"><div class="mtitle">16:30 · Snack</div><div class="mdesc">2 boiled eggs + carrot sticks</div></div><div class="mk">180</div></div>
+      <div class="meal"><div class="mi">🍲</div><div class="mtxt"><div class="mtitle">19:30 · Meatball &amp; Veg Soup</div><div class="mdesc">Hearty meatball soup + 100g ugali</div></div><div class="mk">530</div></div>
+    </div>
+    <!-- DAY 6 -->
+    <div class="day">
+      <div class="day-head d6"><span class="dname">Saturday <span style="font-size:10px;opacity:.9;">· flex day</span></span><span class="kcal">~1,620 kcal · 124g P</span></div>
+      <div class="meal"><div class="mi">🥞</div><div class="mtxt"><div class="mtitle">12:00 · Protein Pancakes</div><div class="mdesc">Oats, egg, banana, protein + berries</div></div><div class="mk">400</div></div>
+      <div class="meal"><div class="mi">🍗</div><div class="mtxt"><div class="mtitle">14:00 · Chicken &amp; Avo Rice Bowl</div><div class="mdesc">150g chicken, ¾ cup rice, spinach, ¼ avocado</div></div><div class="mk">560</div></div>
+      <div class="meal"><div class="mi">🍫</div><div class="mtxt"><div class="mtitle">16:30 · Treat Snack</div><div class="mdesc">Greek yogurt + 15g dark chocolate</div></div><div class="mk">180</div></div>
+      <div class="meal"><div class="mi">🥔</div><div class="mtxt"><div class="mtitle">19:30 · Meatballs &amp; Roast Potato</div><div class="mdesc">150g beef meatballs, 150g roast potato, salad</div></div><div class="mk">480</div></div>
+    </div>
+    <!-- DAY 7 -->
+    <div class="day">
+      <div class="day-head d7"><span class="dname">Sunday</span><span class="kcal">~1,570 kcal · 121g P</span></div>
+      <div class="meal"><div class="mi">🍳</div><div class="mtxt"><div class="mtitle">12:00 · Veggie Egg Scramble</div><div class="mdesc">3 eggs, peppers &amp; onion, 1 slice toast</div></div><div class="mk">350</div></div>
+      <div class="meal"><div class="mi">🍛</div><div class="mtxt"><div class="mtitle">14:00 · Chicken &amp; Quinoa</div><div class="mdesc">150g chicken, ¾ cup quinoa/rice, roasted veg</div></div><div class="mk">520</div></div>
+      <div class="meal"><div class="mi">🧀</div><div class="mtxt"><div class="mtitle">16:30 · Snack</div><div class="mdesc">Cottage cheese + berries</div></div><div class="mk">160</div></div>
+      <div class="meal"><div class="mi">🍲</div><div class="mtxt"><div class="mtitle">19:30 · Slow-Cooked Beef &amp; Spinach</div><div class="mdesc">Lean beef &amp; spinach, 100g ugali</div></div><div class="mk">540</div></div>
+    </div>
+
+    <div class="day-note">
+      <div class="qi">🌿</div>
+      <div><b>Coach's plate rule:</b> half your plate greens/veg, a palm of protein at every meal, a cupped-hand of rice or ugali, a thumb of healthy fat. Get this right by feel and you barely need to count. <b>Prep once, twice a week</b> — cook chicken &amp; meatballs in batches so healthy is the easy choice.</div>
+    </div>
+  </div>
+  <div class="pg-foot"><span>The Glow Plan</span><span>Eat the food you love, on purpose</span><span>Page 3</span></div>
+</section>
+
+<!-- ================= PAGE 4 — SWAPS, GROCERY, RESTAURANT, TRACKING ================= -->
+<section class="page">
+  <div class="sec-head"><span class="num">4</span><h2>Crave-Beaters, Shopping &amp; Progress</h2></div>
+
+  <div class="grid3" style="margin-bottom:13px;">
+    <div class="swap">
+      <h3>🍫 Sweet cravings</h3>
+      <div class="row"><b>Ice cream</b> <span class="arrow">→</span> Greek yogurt + honey + frozen berries</div>
+      <div class="row"><b>Candy</b> <span class="arrow">→</span> 1–2 dates with peanut butter</div>
+      <div class="row"><b>Cake</b> <span class="arrow">→</span> 2 squares 70% dark choc + strawberries</div>
+      <div class="row"><b>Soda</b> <span class="arrow">→</span> Sparkling water + lemon &amp; mint</div>
+    </div>
+    <div class="swap">
+      <h3>🍔 Fast-food cravings</h3>
+      <div class="row"><b>Burger &amp; fries</b> <span class="arrow">→</span> Chicken/meatball wrap + baked wedges</div>
+      <div class="row"><b>Fried chicken</b> <span class="arrow">→</span> Oven panko-crumbed baked chicken</div>
+      <div class="row"><b>Pizza</b> <span class="arrow">→</span> Whole-wheat pita pizza, chicken &amp; veg</div>
+      <div class="row"><b>Milkshake</b> <span class="arrow">→</span> Protein shake blended w/ banana &amp; ice</div>
+    </div>
+    <div class="swap">
+      <h3>🌙 Late-night snacking</h3>
+      <div class="row"><b>Chips/crisps</b> <span class="arrow">→</span> Cottage cheese + cinnamon</div>
+      <div class="row"><b>Cookies</b> <span class="arrow">→</span> Greek yogurt or 2 boiled eggs</div>
+      <div class="row"><b>Grazing</b> <span class="arrow">→</span> Herbal tea + a small handful of nuts</div>
+      <div class="row" style="color:var(--sage-d);"><b>Habit fix:</b> close the kitchen 2h before bed; brush teeth as the “done eating” signal.</div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:13px;">
+    <div class="card">
+      <div class="eyebrow coral-eyebrow" style="margin-bottom:9px;">🛒 Weekly Grocery List</div>
+      <div class="grocery">
+        <div class="gcat"><h4>Protein</h4><p>Chicken breast, lean beef/turkey mince, eggs, Greek yogurt, cottage cheese, tilapia, canned tuna, chickpeas, protein powder</p></div>
+        <div class="gcat"><h4>Produce</h4><p>Spinach &amp; sukuma wiki, tomatoes, onions, mixed greens, carrots, peppers, avocado, bananas, apples, berries, pineapple, lemons</p></div>
+        <div class="gcat"><h4>Grains &amp; carbs</h4><p>Maize flour (ugali), brown rice, oats, quinoa, whole-grain bread, sweet/regular potatoes</p></div>
+        <div class="gcat"><h4>Fats &amp; extras</h4><p>Olive oil, almonds, peanut butter, chia seeds, 70% dark chocolate, honey, herbs &amp; spices, low-sodium stock</p></div>
+        <div class="gcat"><h4>Drinks</h4><p>Water, sparkling water, herbal teas, coffee</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="eyebrow coral-eyebrow" style="margin-bottom:9px;">🍽️ Eating-Out Guide</div>
+      <ul class="listy coral" style="font-size:11px;">
+        <li>Peek at the menu &amp; decide <b>before</b> you arrive — and don't go starving; have a small protein snack first.</li>
+        <li>Build the plate on <b>protein + veg</b>; ask for <b>grilled, not fried</b>, sauces &amp; dressing on the side.</li>
+        <li>Swap fries for salad/veg, or share them. Skip the bread basket.</li>
+        <li><b>Local pick:</b> nyama choma + kachumbari + a small ugali beats anything deep-fried.</li>
+        <li>One indulgence, not three — starter <i>or</i> dessert <i>or</i> a drink.</li>
+        <li>Box half to take home. Alcohol: cap at 1–2, alternate with water, choose spirit + soda over cocktails/beer.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px;">
+    <div class="flex" style="align-items:center;">
+      <div style="flex:1.15;">
+        <div class="eyebrow coral-eyebrow" style="margin-bottom:8px;">📈 Your Weekly Check-In</div>
+        <table class="tracker">
+          <tr><th>Week</th><th>Avg wt</th><th>Waist</th><th>Steps</th><th>Feel</th></tr>
+          <tr><td>1</td><td class="blankcell">___</td><td class="blankcell">___</td><td class="blankcell">___</td><td class="blankcell">☺</td></tr>
+          <tr><td>2</td><td class="blankcell">___</td><td class="blankcell">___</td><td class="blankcell">___</td><td class="blankcell">☺</td></tr>
+          <tr><td>3</td><td class="blankcell">___</td><td class="blankcell">___</td><td class="blankcell">___</td><td class="blankcell">☺</td></tr>
+          <tr><td>4</td><td class="blankcell">___</td><td class="blankcell">___</td><td class="blankcell">___</td><td class="blankcell">☺</td></tr>
+        </table>
+      </div>
+      <div style="flex:1.35;">
+        <p class="mini" style="margin-bottom:7px;"><b>How to track:</b> weigh 2–3× a week, same time (morning, after the bathroom, before eating) and log the <b>weekly average</b>. Add a waist measurement weekly and a photo every 2 weeks — the mirror often moves before the scale.</p>
+        <p class="mini"><b>If weight stalls 2–3 weeks</b> (and you've been consistent): first double-check hidden calories &amp; portions. Then change <b>one</b> thing — trim ~100–150 kcal/day, <i>or</i> add ~1,500 steps/day, <i>or</i> one extra strength session — and reassess in 2 weeks. Never drop below ~1,400 kcal. Every 6–8 weeks, take a few days at maintenance — it helps hormones and motivation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="eyebrow coral-eyebrow" style="margin-bottom:7px;">🏁 Milestones to 77 kg</div>
+  <div class="milestone" style="margin-bottom:13px;">
+    <div class="ms"><div class="w">81 kg</div><div class="t">~Weeks 3–4<br>clothes feel looser</div></div>
+    <div class="ms"><div class="w">79 kg</div><div class="t">~Weeks 6–7<br>stronger, steady energy</div></div>
+    <div class="ms goal"><div class="w">77 kg 🎉</div><div class="t">~early–mid October<br>birthday-ready &amp; strong</div></div>
+  </div>
+
+  <div class="banner">
+    <div class="serif">“Progress isn't a straight line — it's a trend. Trust the weekly average, feed your body well, keep walking, and let October surprise you.”</div>
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.85;margin-top:10px;">Realistic outlook · ~4.5–5 kg gone by end of summer &amp; 77 kg by early–mid October, just before your 30th 🎂</div>
+  </div>
+  <div class="pg-foot"><span>The Glow Plan</span><span>You've got this 💛</span><span>Page 4</span></div>
+</section>
+
+</body>
+</html>
